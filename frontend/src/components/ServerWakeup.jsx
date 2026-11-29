@@ -18,10 +18,6 @@ async function ping() {
   }
 }
 
-/**
- * Безкоштовний хостинг «засинає» без запитів. Поки сервер прокидається,
- * показуємо зрозумілий екран замість порожньої сторінки чи помилки.
- */
 export function ServerWakeup() {
   const [visible, setVisible] = useState(false)
   const [seconds, setSeconds] = useState(0)

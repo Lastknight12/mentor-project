@@ -41,12 +41,12 @@ function readFilters(req) {
 }
 
 // Додає прапорець hasVideo фільмам, які можна дивитися на сайті
-async function markVideos(result) {
+async function markVideos(moviePage) {
   const ids = new Set(await listVideoIds())
-  if (!ids.size || !Array.isArray(result.results)) return result
+  if (!ids.size || !Array.isArray(moviePage.results)) return moviePage
   return {
-    ...result,
-    results: result.results.map((movie) =>
+    ...moviePage,
+    results: moviePage.results.map((movie) =>
       ids.has(movie.id) ? { ...movie, hasVideo: true } : movie,
     ),
   }
@@ -93,13 +93,13 @@ moviesRouter.get('/search', async (req, res) => {
   if (!filters.query) {
     return res.status(400).json({ error: 'Введіть назву фільму для пошуку' })
   }
-  const result = await browseMovies(filters)
-  res.json(await markVideos(result))
+  const moviePage = await browseMovies(filters)
+  res.json(await markVideos(moviePage))
 })
 
 moviesRouter.get('/', async (req, res) => {
-  const result = await browseMovies(readFilters(req))
-  res.json(await markVideos(result))
+  const moviePage = await browseMovies(readFilters(req))
+  res.json(await markVideos(moviePage))
 })
 
 moviesRouter.get('/:id/reviews', async (req, res) => {

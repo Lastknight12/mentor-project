@@ -7,14 +7,13 @@ const videosFile = path.resolve(
   '../videos.json',
 )
 
-// Повертає відео для фільму, якщо воно є в backend/videos.json
 export async function getVideo(movieId) {
   try {
-    const data = JSON.parse(await readFile(videosFile, 'utf8'))
-    const item = data[String(movieId)]
-    if (!item || !Array.isArray(item.sources)) return null
+    const videoCatalog = JSON.parse(await readFile(videosFile, 'utf8'))
+    const movieVideos = videoCatalog[String(movieId)]
+    if (!movieVideos || !Array.isArray(movieVideos.sources)) return null
 
-    const sources = item.sources
+    const sources = movieVideos.sources
       .filter((source) => source && /^https?:\/\//i.test(source.url || ''))
       .map((source, index) => ({
         label: String(source.label || `Джерело ${index + 1}`),
@@ -22,7 +21,7 @@ export async function getVideo(movieId) {
       }))
     if (!sources.length) return null
 
-    const subtitles = (Array.isArray(item.subtitles) ? item.subtitles : [])
+    const subtitles = (Array.isArray(movieVideos.subtitles) ? movieVideos.subtitles : [])
       .filter((track) => track && /^(https?:\/\/|\/)/i.test(track.url || ''))
       .map((track) => ({
         label: String(track.label || 'Українська'),
@@ -30,24 +29,23 @@ export async function getVideo(movieId) {
         url: track.url,
       }))
 
-    return { sources, subtitles, license: String(item.license || '') }
+    return { sources, subtitles, license: String(movieVideos.license || '') }
   } catch {
     return null
   }
 }
 
-// Список id фільмів, які можна дивитися на сайті (з backend/videos.json)
 export async function listVideoIds() {
   try {
-    const data = JSON.parse(await readFile(videosFile, 'utf8'))
-    return Object.keys(data)
+    const videoCatalog = JSON.parse(await readFile(videosFile, 'utf8'))
+    return Object.keys(videoCatalog)
       .filter((key) => /^\d+$/.test(key))
       .filter((key) => {
-        const item = data[key]
+        const movieVideos = videoCatalog[key]
         return (
-          item &&
-          Array.isArray(item.sources) &&
-          item.sources.some((source) => /^https?:\/\//i.test(source?.url || ''))
+          movieVideos &&
+          Array.isArray(movieVideos.sources) &&
+          movieVideos.sources.some((source) => /^https?:\/\//i.test(source?.url || ''))
         )
       })
       .map(Number)
