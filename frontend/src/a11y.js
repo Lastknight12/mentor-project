@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from 'react'
 
-// Налаштування доступності: зберігаються в браузері й застосовуються до всього сайту.
 const KEY = 'cinescope_a11y'
 const defaults = { voice: false, captions: false, font: 0, contrast: false }
 
@@ -54,7 +53,6 @@ export function useA11y() {
   return useSyncExternalStore(subscribe, getA11y, getA11y)
 }
 
-// ---------- Озвучення (Web Speech API) ----------
 export const speechSupported =
   typeof window !== 'undefined' && 'speechSynthesis' in window
 
@@ -82,7 +80,6 @@ export function stopSpeaking() {
   lastSpoken = ''
 }
 
-// Текст елемента, який треба озвучити (підпис, alt, значення поля або вміст)
 export function describeElement(node) {
   const element = node?.closest?.(
     '[aria-label], a, button, select, input, textarea, h1, h2, h3, h4, p, img, label, li',

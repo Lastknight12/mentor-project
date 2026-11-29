@@ -7,16 +7,11 @@ const MIN_CHARS = 2
 const DEBOUNCE_MS = 250
 const MAX_ITEMS = 5
 
-/**
- * Підказки під рядком пошуку: після 2 символів показує до 5 фільмів
- * із постером. Enter, як і раніше, відкриває повні результати пошуку.
- */
 export function SearchSuggest({ term, onPick }) {
   const [items, setItems] = useState([])
   const [open, setOpen] = useState(false)
 
-  // Запит із невеликою затримкою, щоб не надсилати його на кожну літеру
-  useEffect(() => {
+    useEffect(() => {
     const query = term.trim()
     if (query.length < MIN_CHARS) {
       setItems([])
@@ -43,8 +38,7 @@ export function SearchSuggest({ term, onPick }) {
     }
   }, [term])
 
-  // Закриття списку: клік поза пошуком або Escape
-  useEffect(() => {
+    useEffect(() => {
     if (!open) return undefined
     function onDown(event) {
       if (!event.target.closest('.header-search, .mobile-search form, .suggest')) {

@@ -8,7 +8,6 @@ function currentTheme() {
     : 'dark'
 }
 
-// Тема зберігається в браузері; початкове значення ставить скрипт в index.html
 export function useTheme() {
   const [theme, setTheme] = useState(currentTheme)
 

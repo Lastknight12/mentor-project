@@ -6,7 +6,6 @@ import { CloseIcon } from './Icons.jsx'
 const STORAGE_KEY = 'cinescope_tour_done'
 export const TOUR_EVENT = 'cinescope:tour'
 
-// Кроки екскурсії: для кожного — селектори елемента (беремо перший видимий).
 const STEPS = [
   {
     selectors: ['.header-search', '.mobile-search form'],
@@ -86,10 +85,6 @@ function writeDone() {
   }
 }
 
-/**
- * Екскурсія по сайту: привітання при першому візиті й підсвічені кроки.
- * Запускається повторно кнопкою «Як користуватися» в шапці.
- */
 export function GuideTour() {
   const navigate = useNavigate()
   const location = useLocation()

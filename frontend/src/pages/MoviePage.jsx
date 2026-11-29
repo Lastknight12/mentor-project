@@ -19,7 +19,6 @@ import {
 import { PageLoader } from '../components/Loaders.jsx'
 import { MovieCard } from '../components/MovieCard.jsx'
 
-// «У прокаті» лише для свіжих фільмів; старим показуємо рік виходу.
 const NOW_PLAYING_DAYS = 90
 
 function statusLabel(movie) {
@@ -250,8 +249,7 @@ export function MoviePage() {
   const [favoriteError, setFavoriteError] = useState('')
   const [shareNote, setShareNote] = useState('')
 
-  // Повідомлення «Посилання скопійовано» закривається само за 30 с або кнопкою
-  useEffect(() => {
+    useEffect(() => {
     if (!shareNote) return undefined
     const timer = setTimeout(() => setShareNote(''), 30000)
     return () => clearTimeout(timer)

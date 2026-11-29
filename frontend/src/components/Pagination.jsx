@@ -14,12 +14,12 @@ function pageList(current, total) {
   const sorted = [...pages]
     .filter((page) => page >= 1 && page <= total)
     .sort((a, b) => a - b)
-  const result = []
+  const pageItems = []
   sorted.forEach((page, index) => {
-    if (index > 0 && page - sorted[index - 1] > 1) result.push('ellipsis')
-    result.push(page)
+    if (index > 0 && page - sorted[index - 1] > 1) pageItems.push('ellipsis')
+    pageItems.push(page)
   })
-  return result
+  return pageItems
 }
 
 export function Pagination({ page, totalPages, onChange }) {
@@ -37,20 +37,20 @@ export function Pagination({ page, totalPages, onChange }) {
         <ChevronLeftIcon />
       </button>
       <div className="page-numbers">
-        {pageList(page, totalPages).map((item, index) =>
-          item === 'ellipsis' ? (
+        {pageList(page, totalPages).map((pageItem, index) =>
+          pageItem === 'ellipsis' ? (
             <span className="page-ellipsis" key={`ellipsis-${index}`}>
               …
             </span>
           ) : (
             <button
               type="button"
-              key={item}
-              className={item === page ? 'is-active' : ''}
-              onClick={() => onChange(item)}
-              aria-current={item === page ? 'page' : undefined}
+              key={pageItem}
+              className={pageItem === page ? 'is-active' : ''}
+              onClick={() => onChange(pageItem)}
+              aria-current={pageItem === page ? 'page' : undefined}
             >
-              {item}
+              {pageItem}
             </button>
           ),
         )}

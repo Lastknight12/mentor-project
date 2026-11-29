@@ -19,23 +19,17 @@ import {
 
 const FONT_LABELS = ['Звичайний', 'Крупний', 'Дуже крупний']
 
-/**
- * Панель доступності в лівому нижньому куті: озвучення, субтитри,
- * розмір тексту і висока контрастність.
- */
 export function AccessibilityWidget() {
   const settings = useA11y()
   const [open, setOpen] = useState(false)
   const [status, setStatus] = useState('')
   const rootRef = useRef(null)
 
-  // Застосовуємо збережені налаштування одразу після завантаження
-  useEffect(() => {
+    useEffect(() => {
     applyA11y()
   }, [])
 
-  // Озвучення: читаємо елемент під курсором або у фокусі клавіатури
-  useEffect(() => {
+    useEffect(() => {
     if (!settings.voice) return undefined
     let timer = 0
     function onOver(event) {
@@ -55,8 +49,7 @@ export function AccessibilityWidget() {
     }
   }, [settings.voice])
 
-  // Закриття панелі: Esc і клік поза нею
-  useEffect(() => {
+    useEffect(() => {
     if (!open) return undefined
     function onKey(event) {
       if (event.key === 'Escape') setOpen(false)

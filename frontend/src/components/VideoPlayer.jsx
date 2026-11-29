@@ -79,10 +79,6 @@ const FullscreenGlyph = ({ active }) => (
   </Icon>
 )
 
-/**
- * Кінопрогравач: великий play, перемотка, гучність, швидкість, якість,
- * повний екран і гарячі клавіші (Пробіл/K, ←/→, ↑/↓, M, F).
- */
 export function VideoPlayer({ sources, subtitles = [], poster, title }) {
   const { captions } = useA11y()
   const containerRef = useRef(null)
@@ -118,8 +114,7 @@ export function VideoPlayer({ sources, subtitles = [], poster, title }) {
     }
   }, [])
 
-  // Субтитри: вмикаються кнопкою CC або панеллю доступності
-  useEffect(() => {
+    useEffect(() => {
     const video = videoRef.current
     if (!video) return undefined
     function apply() {

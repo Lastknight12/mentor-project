@@ -5,10 +5,6 @@ import { ratingLabel } from '../rating.js'
 import { api } from '../api.js'
 import { CloseIcon, DiceIcon, StarIcon } from './Icons.jsx'
 
-/**
- * Вікно «Що подивитися?»: показує випадковий фільм з високим рейтингом.
- * Можна обрати жанр і натиснути «Інший фільм».
- */
 export function RandomPicker({ onClose }) {
   const navigate = useNavigate()
   const seen = useRef([])

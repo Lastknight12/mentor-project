@@ -15,10 +15,6 @@ function verdict(score, total) {
   return 'Час наздоганяти! У каталозі багато чудових фільмів.'
 }
 
-/**
- * Вікторина «Вгадай фільм»: питання за кадром і описом,
- * потім слайд із цікавим фактом і результат.
- */
 export function QuizPage() {
   const [questions, setQuestions] = useState([])
   const [loading, setLoading] = useState(true)
@@ -33,8 +29,8 @@ export function QuizPage() {
     setLoading(true)
     setError('')
     try {
-      const data = await api.quiz({ count: 10 })
-      setQuestions(data.questions || [])
+      const quiz = await api.quiz({ count: 10 })
+      setQuestions(quiz.questions || [])
       setIndex(0)
       setPicked(null)
       setScore(0)
@@ -71,8 +67,7 @@ export function QuizPage() {
     }
   }
 
-  // Гарячі клавіші 1–4 для вибору відповіді
-  useEffect(() => {
+    useEffect(() => {
     if (stage !== 'quiz' || !question) return undefined
     function onKey(event) {
       const number = Number(event.key)

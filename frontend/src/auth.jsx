@@ -16,8 +16,8 @@ export function AuthProvider({ children }) {
     let active = true
     api
       .me()
-      .then((data) => {
-        if (active) setUser(data.user)
+      .then((profile) => {
+        if (active) setUser(profile.user)
       })
       .catch(() => {
         setToken(null)
@@ -33,17 +33,17 @@ export function AuthProvider({ children }) {
   }, [])
 
   async function login(credentials) {
-    const data = await api.login(credentials)
-    setToken(data.token)
-    setUser(data.user)
-    return data.user
+    const session = await api.login(credentials)
+    setToken(session.token)
+    setUser(session.user)
+    return session.user
   }
 
   async function register(payload) {
-    const data = await api.register(payload)
-    setToken(data.token)
-    setUser(data.user)
-    return data.user
+    const session = await api.register(payload)
+    setToken(session.token)
+    setUser(session.user)
+    return session.user
   }
 
   function logout() {

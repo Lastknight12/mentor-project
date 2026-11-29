@@ -1,5 +1,3 @@
-// Правило пароля: 8+ символів, латиниця, цифра і спеціальний знак.
-// Те саме правило перевіряється на сервері (backend/src/routes/auth.js).
 export const PASSWORD_CHECKS = [
   { id: 'length', label: 'Щонайменше 8 символів', test: (p) => p.length >= 8 },
   { id: 'letter', label: 'Латинські літери (a–z)', test: (p) => /[A-Za-z]/.test(p) },
