@@ -56,6 +56,7 @@ export function Header() {
           </NavLink>
           <NavLink to="/online">Онлайн</NavLink>
           <NavLink to="/quiz">Вікторина</NavLink>
+          <NavLink to="/group">Для компанії</NavLink>
           <NavLink to="/favorites">Обране</NavLink>
         </nav>
 
@@ -149,6 +150,10 @@ export function Header() {
         <Link className="mobile-rating-link" to="/quiz">
           <HelpIcon size={15} />
           Вікторина
+        </Link>
+        <Link className="mobile-rating-link" to="/group">
+          <span aria-hidden="true">👥</span>
+          Для компанії
         </Link>
         <button
           type="button"

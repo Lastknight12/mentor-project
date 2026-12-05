@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto'
+import { randomInt, randomUUID } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { config } from './config.js'
@@ -7,6 +7,7 @@ const emptyState = {
   users: [],
   favorites: [],
   reviews: [],
+  groupRooms: [],
 }
 
 let state = structuredClone(emptyState)
@@ -17,6 +18,7 @@ function normalizeState(value) {
     users: Array.isArray(value?.users) ? value.users : [],
     favorites: Array.isArray(value?.favorites) ? value.favorites : [],
     reviews: Array.isArray(value?.reviews) ? value.reviews : [],
+    groupRooms: Array.isArray(value?.groupRooms) ? value.groupRooms : [],
   }
 }
 
@@ -173,4 +175,139 @@ export async function upsertReview({ userId, movieId, rating, text }) {
   state.reviews.push(review)
   await persist()
   return mapReview(review)
+}
+
+// ---------- Груповий підбір фільмів ----------
+const GROUP_ROOM_LIFETIME_MS = 8 * 60 * 60 * 1000
+const GROUP_ROOM_MAX_PARTICIPANTS = 12
+
+function cleanRoomCode(value) {
+  return String(value || '').replace(/\D/g, '').slice(0, 6)
+}
+
+function getActiveRoom(code) {
+  const normalizedCode = cleanRoomCode(code)
+  const room = state.groupRooms.find((item) => item.code === normalizedCode)
+  if (!room) return null
+  if (new Date(room.expiresAt).getTime() <= Date.now()) {
+    state.groupRooms = state.groupRooms.filter((item) => item.code !== normalizedCode)
+    void persist()
+    return null
+  }
+  return room
+}
+
+function uniqueRoomCode() {
+  let code
+  do {
+    code = String(randomInt(100000, 1000000))
+  } while (state.groupRooms.some((room) => room.code === code))
+  return code
+}
+
+function normalizeParticipantName(value) {
+  return String(value || '').trim().replace(/\s+/g, ' ').slice(0, 24)
+}
+
+export async function createGroupRoom(hostName) {
+  const name = normalizeParticipantName(hostName)
+  if (name.length < 2) throw new Error('Введіть ім’я (від 2 символів)')
+
+  const now = Date.now()
+  const hostId = randomUUID()
+  const room = {
+    code: uniqueRoomCode(),
+    hostParticipantId: hostId,
+    participants: [
+      {
+        id: hostId,
+        name,
+        joinedAt: new Date(now).toISOString(),
+        answers: null,
+      },
+    ],
+    recommendations: null,
+    createdAt: new Date(now).toISOString(),
+    expiresAt: new Date(now + GROUP_ROOM_LIFETIME_MS).toISOString(),
+  }
+  state.groupRooms.push(room)
+  await persist()
+  return { code: room.code, participantId: hostId }
+}
+
+export async function joinGroupRoom(code, participantName) {
+  const room = getActiveRoom(code)
+  if (!room) return null
+
+  const name = normalizeParticipantName(participantName)
+  if (name.length < 2) throw new Error('Введіть ім’я (від 2 символів)')
+  if (room.participants.length >= GROUP_ROOM_MAX_PARTICIPANTS) {
+    throw new Error('У кімнаті вже максимальна кількість учасників (12)')
+  }
+  if (room.recommendations) {
+    throw new Error('Підбір для цієї кімнати вже завершено')
+  }
+
+  const participantId = randomUUID()
+  room.participants.push({
+    id: participantId,
+    name,
+    joinedAt: new Date().toISOString(),
+    answers: null,
+  })
+  await persist()
+  return { code: room.code, participantId }
+}
+
+export function getGroupRoom(code) {
+  const room = getActiveRoom(code)
+  if (!room) return null
+  return room
+}
+
+export async function saveGroupAnswers(code, participantId, answers) {
+  const room = getActiveRoom(code)
+  if (!room) return null
+  const participant = room.participants.find((item) => item.id === participantId)
+  if (!participant) return null
+  if (room.recommendations) throw new Error('Підбір уже завершено — відповіді зафіксовані')
+
+  participant.answers = answers
+  await persist()
+  return room
+}
+
+export async function saveGroupRecommendations(code, recommendations) {
+  const room = getActiveRoom(code)
+  if (!room) return null
+  if (!room.participants.length || room.participants.some((item) => !item.answers)) {
+    throw new Error('Ще не всі учасники заповнили анкету')
+  }
+  if (!room.recommendations) {
+    room.recommendations = recommendations
+    await persist()
+  }
+  return room.recommendations
+}
+
+export function publicGroupRoom(room, participantId) {
+  if (!room) return null
+  const participant = room.participants.find((item) => item.id === participantId)
+  if (!participant) return null
+  return {
+    code: room.code,
+    createdAt: room.createdAt,
+    expiresAt: room.expiresAt,
+    participantId,
+    isHost: participant.id === room.hostParticipantId,
+    myAnswers: participant.answers,
+    hasResults: Boolean(room.recommendations),
+    allAnswered: room.participants.length > 0 && room.participants.every((item) => Boolean(item.answers)),
+    participants: room.participants.map((item) => ({
+      id: item.id,
+      name: item.name,
+      isHost: item.id === room.hostParticipantId,
+      hasAnswered: Boolean(item.answers),
+    })),
+  }
 }

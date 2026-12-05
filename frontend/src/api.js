@@ -65,4 +65,20 @@ export const api = {
   favorites: () => request('/favorites'),
   addFavorite: (id) => request(`/favorites/${id}`, { method: 'POST' }),
   removeFavorite: (id) => request(`/favorites/${id}`, { method: 'DELETE' }),
+  createGroupRoom: (body) => request('/group-rooms', { method: 'POST', body }),
+  joinGroupRoom: (code, body) =>
+    request(`/group-rooms/${encodeURIComponent(code)}/join`, { method: 'POST', body }),
+  groupRoom: (code, participantId) =>
+    request(`/group-rooms/${encodeURIComponent(code)}`, {
+      params: { participantId },
+    }),
+  saveGroupAnswers: (code, body) =>
+    request(`/group-rooms/${encodeURIComponent(code)}/answers`, {
+      method: 'POST',
+      body,
+    }),
+  groupRecommendations: (code, participantId) =>
+    request(`/group-rooms/${encodeURIComponent(code)}/recommendations`, {
+      params: { participantId },
+    }),
 }

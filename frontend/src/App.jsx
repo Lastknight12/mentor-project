@@ -11,6 +11,7 @@ import { QuizPage } from './pages/QuizPage.jsx'
 import { OnlinePage } from './pages/OnlinePage.jsx'
 import { FaqPage } from './pages/FaqPage.jsx'
 import { NotFoundPage } from './pages/NotFoundPage.jsx'
+import { GroupMoviePage } from './pages/GroupMoviePage.jsx'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
             <Route path="movie/:id" element={<MoviePage />} />
             <Route path="movie/:id/watch" element={<WatchPage />} />
             <Route path="quiz" element={<QuizPage />} />
+            <Route path="group" element={<GroupMoviePage />} />
             <Route path="online" element={<OnlinePage />} />
             <Route path="faq" element={<FaqPage />} />
             <Route path="favorites" element={<FavoritesPage />} />
