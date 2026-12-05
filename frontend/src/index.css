@@ -5196,3 +5196,133 @@ html[data-theme='light'] :is(img, video, iframe, canvas) {
     height: 114px;
   }
 }
+
+/* ---------- Серіали ---------- */
+.series-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 0 14px;
+  padding: 8px 8px 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.series-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font: inherit;
+}
+.series-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.series-quick .is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.series-hero {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  margin: 20px 0 32px;
+}
+.series-hero-poster {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.series-hero-info h1 {
+  margin: 0 0 4px;
+  font-family: var(--display);
+}
+.series-original {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.series-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+.rating-chip.static {
+  position: static;
+}
+.series-watch ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.series-watch li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.series-watch img {
+  border-radius: 50%;
+}
+.episode-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.episode-list li {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.episode-list img {
+  width: 150px;
+  height: 85px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.episode-list strong,
+.episode-list span {
+  display: block;
+}
+.episode-list span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.episode-list p {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+@media (max-width: 700px) {
+  .series-hero {
+    grid-template-columns: 1fr;
+  }
+  .series-hero-poster {
+    max-width: 220px;
+  }
+  .episode-list img {
+    width: 100px;
+    height: 60px;
+  }
+}

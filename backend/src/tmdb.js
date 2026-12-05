@@ -126,3 +126,49 @@ export function getMovieDetails(id) {
 }
 
 export const tmdbSortMap = sortMap
+
+// ---------- TV series ----------
+
+export function discoverTvShows({ page, genreId }) {
+  return cachedRequest('/discover/tv', {
+    page,
+    sort_by: 'popularity.desc',
+    with_genres: genreId || undefined,
+    include_adult: false,
+  })
+}
+
+export function searchTvShows({ page, query }) {
+  return cachedRequest('/search/tv', {
+    page,
+    query,
+    include_adult: false,
+  })
+}
+
+export function getTvDetails(id) {
+  return cachedRequest(
+    `/tv/${id}`,
+    {
+      append_to_response: 'videos,credits,watch/providers,recommendations',
+      include_adult: false,
+    },
+    15 * 60 * 1000,
+  )
+}
+
+export function getTvSeason(id, seasonNumber) {
+  return cachedRequest(
+    `/tv/${id}/season/${seasonNumber}`,
+    {},
+    15 * 60 * 1000,
+  )
+}
+
+export function getTvEpisode(id, seasonNumber, episodeNumber) {
+  return cachedRequest(
+    `/tv/${id}/season/${seasonNumber}/episode/${episodeNumber}`,
+    {},
+    15 * 60 * 1000,
+  )
+}
