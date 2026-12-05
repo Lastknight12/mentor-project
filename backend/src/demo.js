@@ -11,6 +11,7 @@ export const demoGenres = [
   { id: 10402, name: 'Музика' },
   { id: 9648, name: 'Детектив' },
   { id: 10749, name: 'Романтика' },
+  { id: 10751, name: 'Сімейний' },
   { id: 878, name: 'Фантастика' },
   { id: 53, name: 'Трилер' },
   { id: 10752, name: 'Війна' },
@@ -198,7 +199,11 @@ export function queryDemoMovies({
   query = '',
 }) {
   const normalizedQuery = String(query || '').trim().toLowerCase()
-  const normalizedGenre = Number(genreId) || null
+  const normalizedGenres = String(genreId || '')
+    .split('|')
+    .map((id) => Number(id))
+    .filter((id) => Number.isInteger(id) && id > 0)
+
   const normalizedYear = Number(year) || null
   const normalizedRating = Number(minRating) || 0
 
@@ -210,16 +215,23 @@ export function queryDemoMovies({
     ) {
       return false
     }
-    if (normalizedGenre && !movie.genre_ids.includes(normalizedGenre)) {
+
+    if (
+      normalizedGenres.length &&
+      !normalizedGenres.some((id) => movie.genre_ids.includes(id))
+    ) {
       return false
     }
+
     if (
       normalizedYear &&
       !movie.release_date.startsWith(String(normalizedYear))
     ) {
       return false
     }
+
     if (movie.vote_average < normalizedRating) return false
+
     return true
   })
 
@@ -227,8 +239,9 @@ export function queryDemoMovies({
   const totalResults = sorted.length
   const totalPages = Math.max(1, Math.ceil(totalResults / perPage))
   const currentPage = Math.min(Math.max(Number(page) || 1, 1), totalPages)
-  const start = (currentPage - 1) * perPage
-  const results = sorted.slice(start, start + perPage).map((movie) => ({
+  const startIndex = (currentPage - 1) * perPage
+
+  const results = sorted.slice(startIndex, startIndex + perPage).map((movie) => ({
     ...movie,
     genres: getGenreNames(movie.genre_ids),
   }))

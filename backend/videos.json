@@ -1,10 +1,77 @@
 {
+  "234": {
+    "license": "«Кабінет доктора Калігарі» (1920), Роберт Віне — суспільне надбання",
+    "sources": [
+      {
+        "label": "512kb",
+        "url": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4"
+      }
+    ]
+  },
+  "631": {
+    "license": "«Схід сонця» (1927), Ф. В. Мурнау — суспільне надбання",
+    "sources": [
+      {
+        "label": "Оригінал",
+        "url": "https://archive.org/download/sunrise_1927/sunrise_1927.ia.mp4"
+      }
+    ]
+  },
+  "643": {
+    "license": "«Броненосець Потьомкін» (1925), Сергій Ейзенштейн — суспільне надбання",
+    "sources": [
+      {
+        "label": "512kb",
+        "url": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4"
+      }
+    ]
+  },
+  "775": {
+    "license": "Le Voyage dans la Lune (1902), Жорж Мельєс — суспільне надбання; оцифровка CC BY 3.0",
+    "sources": [
+      {
+        "label": "512kb",
+        "url": "https://archive.org/download/ATripToTheMoon20Fps/TripToTheMoon20Fps_512kb.mp4"
+      }
+    ]
+  },
+  "9761": {
+    "license": "Elephants Dream © Blender Foundation | orange.blender.org — CC BY 2.5",
+    "sources": [
+      {
+        "label": "HD",
+        "url": "https://archive.org/download/ElephantsDream/ed_hd.mp4"
+      },
+      {
+        "label": "1024",
+        "url": "https://archive.org/download/ElephantsDream/ed_1024.mp4"
+      }
+    ]
+  },
   "10378": {
     "license": "Big Buck Bunny © Blender Foundation | peach.blender.org — CC BY 3.0",
     "sources": [
       {
         "label": "720p",
         "url": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
+      }
+    ]
+  },
+  "26317": {
+    "license": "«Людина з кіноапаратом» (1929), Дзиґа Вертов — суспільне надбання",
+    "sources": [
+      {
+        "label": "512kb",
+        "url": "https://archive.org/download/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom_512kb.mp4"
+      }
+    ]
+  },
+  "45745": {
+    "license": "Sintel © Blender Foundation | durian.blender.org — CC BY 3.0",
+    "sources": [
+      {
+        "label": "Оригінал",
+        "url": "https://archive.org/download/sintel-open-movie-by-blender/Sintel%20-%20Open%20Movie%20by%20Blender.mp4"
       }
     ]
   },
@@ -21,64 +88,6 @@
       }
     ]
   },
-  "45745": {
-    "license": "Sintel © Blender Foundation | durian.blender.org — CC BY 3.0",
-    "sources": [
-      {
-        "label": "Оригінал",
-        "url": "https://archive.org/download/sintel-open-movie-by-blender/Sintel%20-%20Open%20Movie%20by%20Blender.mp4"
-      }
-    ]
-  },
-  "5373": {
-    "license": "Elephants Dream © Blender Foundation | orange.blender.org — CC BY 2.5",
-    "sources": [
-      {
-        "label": "HD",
-        "url": "https://archive.org/download/ElephantsDream/ed_hd.mp4"
-      },
-      {
-        "label": "1024",
-        "url": "https://archive.org/download/ElephantsDream/ed_1024.mp4"
-      }
-    ]
-  },
-  "775": {
-    "license": "Le Voyage dans la Lune (1902), Жорж Мельєс — суспільне надбання; оцифровка CC BY 3.0",
-    "sources": [
-      {
-        "label": "512kb",
-        "url": "https://archive.org/download/ATripToTheMoon20Fps/TripToTheMoon20Fps_512kb.mp4"
-      }
-    ]
-  },
-  "643": {
-    "license": "«Броненосець Потьомкін» (1925), Сергій Ейзенштейн — суспільне надбання",
-    "sources": [
-      {
-        "label": "512kb",
-        "url": "https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4"
-      }
-    ]
-  },
-  "234": {
-    "license": "«Кабінет доктора Калігарі» (1920), Роберт Віне — суспільне надбання",
-    "sources": [
-      {
-        "label": "512kb",
-        "url": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4"
-      }
-    ]
-  },
-  "26317": {
-    "license": "«Людина з кіноапаратом» (1929), Дзиґа Вертов — суспільне надбання",
-    "sources": [
-      {
-        "label": "512kb",
-        "url": "https://archive.org/download/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom_512kb.mp4"
-      }
-    ]
-  },
   "358332": {
     "license": "Cosmos Laundromat: First Cycle © Blender Foundation | gooseberry.blender.org — CC BY 4.0",
     "sources": [
@@ -88,12 +97,66 @@
       }
     ]
   },
-  "631": {
-    "license": "«Схід сонця» (1927), Ф. В. Мурнау — суспільне надбання",
+  "406956": {
+    "license": "Caminandes 3: Llamigos © Blender Foundation | studio.blender.org — CC BY 3.0",
     "sources": [
       {
-        "label": "Оригінал",
-        "url": "https://archive.org/download/sunrise_1927/sunrise_1927.ia.mp4"
+        "label": "1080p",
+        "url": "https://video.blender.org/download/web-videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4"
+      }
+    ]
+  },
+  "457784": {
+    "license": "Agent 327: Operation Barbershop © Blender Foundation — CC BY 3.0",
+    "sources": [
+      {
+        "label": "1080p",
+        "url": "https://video.blender.org/download/web-videos/264ff760-803e-430e-8d81-15648e904183-804.mp4"
+      }
+    ]
+  },
+  "593048": {
+    "license": "Spring © Blender Foundation | studio.blender.org — CC BY 3.0",
+    "sources": [
+      {
+        "label": "720p",
+        "url": "https://video.blender.org/download/web-videos/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4"
+      }
+    ]
+  },
+  "717986": {
+    "license": "Coffee Run © Blender Foundation | Blender Studio — CC BY 4.0",
+    "sources": [
+      {
+        "label": "804p",
+        "url": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4"
+      }
+    ]
+  },
+  "891761": {
+    "license": "Sprite Fright © Blender Foundation | studio.blender.org — CC BY 3.0",
+    "sources": [
+      {
+        "label": "720p",
+        "url": "https://video.blender.org/download/web-videos/a69d68a5-a0e0-4a80-9d66-49f093c97aaf-720.mp4"
+      }
+    ]
+  },
+  "1062079": {
+    "license": "Charge © Blender Foundation | studio.blender.org — CC BY 3.0",
+    "sources": [
+      {
+        "label": "1080p",
+        "url": "https://video.blender.org/download/web-videos/04da454b-9893-4184-98f3-248d00625efe-1080.mp4"
+      }
+    ]
+  },
+  "1177628": {
+    "license": "Wing It! © Blender Foundation | studio.blender.org — CC BY 3.0",
+    "sources": [
+      {
+        "label": "1080p",
+        "url": "https://video.blender.org/download/web-videos/bd0084a5-1d26-4816-ab5e-1bad9e2fb990-1080.mp4"
       }
     ]
   }
