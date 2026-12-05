@@ -6,6 +6,7 @@ import { config, hasTmdbCredentials } from './config.js'
 import { mediaRouter } from './media.js'
 import { authRouter } from './routes/auth.js'
 import { favoritesRouter } from './routes/favorites.js'
+import { groupRoomsRouter } from './routes/groupRooms.js'
 import { moviesRouter } from './routes/movies.js'
 import { initStore } from './store.js'
 
@@ -32,6 +33,7 @@ app.use('/api/media', mediaRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/movies', moviesRouter)
 app.use('/api/favorites', favoritesRouter)
+app.use('/api/group-rooms', groupRoomsRouter)
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'API маршрут не знайдено' })
