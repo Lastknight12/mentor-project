@@ -59,6 +59,9 @@ export const api = {
   reviews: (id) => request(`/movies/${id}/reviews`),
   addReview: (id, body) =>
     request(`/movies/${id}/reviews`, { method: 'POST', body }),
+  series: (params) => request('/tv', { params }),
+  seriesDetails: (id) => request(`/tv/${id}`),
+  seriesSeason: (id, season) => request(`/tv/${id}/season/${season}`),
   login: (body) => request('/auth/login', { method: 'POST', body }),
   register: (body) => request('/auth/register', { method: 'POST', body }),
   me: () => request('/auth/me'),

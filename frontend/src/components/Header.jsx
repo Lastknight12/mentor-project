@@ -54,6 +54,7 @@ export function Header() {
           <NavLink to="/" end>
             Каталог
           </NavLink>
+          <NavLink to="/series">Серіали</NavLink>
           <NavLink to="/online">Онлайн</NavLink>
           <NavLink to="/quiz">Вікторина</NavLink>
           <NavLink to="/group">Для компанії</NavLink>

@@ -8,6 +8,7 @@ import { authRouter } from './routes/auth.js'
 import { favoritesRouter } from './routes/favorites.js'
 import { groupRoomsRouter } from './routes/groupRooms.js'
 import { moviesRouter } from './routes/movies.js'
+import { tvRouter } from './routes/tv.js'
 import { initStore } from './store.js'
 
 await initStore()
@@ -32,6 +33,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/media', mediaRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/movies', moviesRouter)
+app.use('/api/tv', tvRouter)
 app.use('/api/favorites', favoritesRouter)
 app.use('/api/group-rooms', groupRoomsRouter)
 

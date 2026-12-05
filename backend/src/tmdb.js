@@ -129,6 +129,15 @@ export const tmdbSortMap = sortMap
 
 // ---------- TV series ----------
 
+export function discoverTvShows({ page, genreId }) {
+  return cachedRequest('/discover/tv', {
+    page,
+    sort_by: 'popularity.desc',
+    with_genres: genreId || undefined,
+    include_adult: false,
+  })
+}
+
 export function searchTvShows({ page, query }) {
   return cachedRequest('/search/tv', {
     page,
