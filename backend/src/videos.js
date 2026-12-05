@@ -11,15 +11,20 @@ export async function getVideo(movieId) {
   try {
     const videoCatalog = JSON.parse(await readFile(videosFile, 'utf8'))
     const movieVideos = videoCatalog[String(movieId)]
-    if (!movieVideos || !Array.isArray(movieVideos.sources)) return null
+    if (!movieVideos) return null
 
-    const sources = movieVideos.sources
+    const sources = (Array.isArray(movieVideos.sources) ? movieVideos.sources : [])
       .filter((source) => source && /^https?:\/\//i.test(source.url || ''))
       .map((source, index) => ({
         label: String(source.label || `Джерело ${index + 1}`),
         url: source.url,
       }))
-    if (!sources.length) return null
+
+    const youtubeId = /^[a-zA-Z0-9_-]{11}$/.test(movieVideos.youtubeId || '')
+      ? movieVideos.youtubeId
+      : null
+
+    if (!sources.length && !youtubeId) return null
 
     const subtitles = (Array.isArray(movieVideos.subtitles) ? movieVideos.subtitles : [])
       .filter((track) => track && /^(https?:\/\/|\/)/i.test(track.url || ''))
@@ -29,7 +34,12 @@ export async function getVideo(movieId) {
         url: track.url,
       }))
 
-    return { sources, subtitles, license: String(movieVideos.license || '') }
+    return {
+      sources,
+      subtitles,
+      youtubeId,
+      license: String(movieVideos.license || ''),
+    }
   } catch {
     return null
   }
@@ -42,11 +52,10 @@ export async function listVideoIds() {
       .filter((key) => /^\d+$/.test(key))
       .filter((key) => {
         const movieVideos = videoCatalog[key]
-        return (
-          movieVideos &&
-          Array.isArray(movieVideos.sources) &&
+        const hasMp4 = Array.isArray(movieVideos?.sources) &&
           movieVideos.sources.some((source) => /^https?:\/\//i.test(source?.url || ''))
-        )
+        const hasYouTube = /^[a-zA-Z0-9_-]{11}$/.test(movieVideos?.youtubeId || '')
+        return hasMp4 || hasYouTube
       })
       .map(Number)
   } catch {
