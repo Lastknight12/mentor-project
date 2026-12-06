@@ -1,7 +1,9 @@
+
 import { Router } from 'express'
 import { optionalAuth, requireAuth } from '../auth.js'
 import {
   browseMovies,
+  getBeethovenCollection,
   listGenres,
   movieDetails,
   moviesByIds,
@@ -72,6 +74,12 @@ moviesRouter.get('/online', async (req, res) => {
   const ids = await listVideoIds()
   const movies = await moviesByIds(ids)
   res.json({ items: movies.map((movie) => ({ ...movie, hasVideo: true })) })
+})
+
+// Сімейна колекція фільмів про Бетховена
+moviesRouter.get('/beethoven', async (req, res) => {
+  const items = await getBeethovenCollection()
+  res.json({ items })
 })
 
 moviesRouter.get('/random', async (req, res) => {
