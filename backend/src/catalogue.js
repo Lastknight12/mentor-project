@@ -476,3 +476,43 @@ export async function quizQuestions(count = 10) {
     }
   })
 }
+
+// Сімейна колекція фільмів про Бетховена
+const BEETHOVEN_FILMS = [
+  { query: 'Beethoven', year: 1992 },
+  { query: "Beethoven's 2nd", year: 1993 },
+  { query: "Beethoven's 3rd", year: 2000 },
+  { query: "Beethoven's 4th", year: 2001 },
+  { query: "Beethoven's 5th", year: 2003 },
+  { query: "Beethoven's Big Break", year: 2008 },
+  { query: "Beethoven's Christmas Adventure", year: 2011 },
+  { query: "Beethoven's Treasure Tail", year: 2014 },
+]
+
+export async function getBeethovenCollection() {
+  if (!hasTmdbCredentials) return []
+
+  const results = await Promise.allSettled(
+    BEETHOVEN_FILMS.map(async ({ query, year }) => {
+      const payload = await searchMovies({ page: 1, query })
+      const normalize = (value) =>
+        String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+
+      const expected = normalize(query)
+      const raw = (payload.results || []).find((item) => {
+        const itemYear = Number((item.release_date || '').slice(0, 4))
+        const names = [item.title, item.original_title].map(normalize)
+        return itemYear === year && names.includes(expected)
+      })
+
+      if (!raw) return null
+
+      const result = await movieDetails(raw.id)
+      return result.movie
+    }),
+  )
+
+  return results
+    .filter((result) => result.status === 'fulfilled' && result.value)
+    .map((result) => result.value)
+}

@@ -1,3 +1,4 @@
+
 const tokenKey = 'cinescope_token'
 
 export function getToken() {
@@ -54,6 +55,7 @@ export const api = {
   search: (params) => request('/movies/search', { params }),
   quiz: (params) => request('/movies/quiz', { params }),
   online: () => request('/movies/online'),
+  beethoven: () => request('/movies/beethoven'),
   randomMovie: (params) => request('/movies/random', { params }),
   movie: (id) => request(`/movies/${id}`),
   reviews: (id) => request(`/movies/${id}/reviews`),
