@@ -70,13 +70,18 @@ function resolveCredits(raw) {
   }
 }
 
-const WATCH_REGIONS = ['UA', 'PL', 'US']
+const WATCH_REGIONS = ['UA']
 
 // Легальні сервіси, де фільм можна подивитися (дані TMDB / JustWatch).
 function resolveWatch(raw) {
   const results = raw['watch/providers']?.results
   if (!results) return null
-  const region = WATCH_REGIONS.find((code) => results[code])
+  const region = WATCH_REGIONS.find((code) => {
+    const entry = results[code]
+    return entry && ['flatrate', 'free', 'rent', 'buy'].some(
+      (key) => entry[key]?.length,
+    )
+  })
   if (!region) return null
   const entry = results[region]
   const kinds = [

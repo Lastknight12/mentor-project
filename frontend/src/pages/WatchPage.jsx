@@ -32,7 +32,7 @@ function WatchProviders({ watch }) {
           <a
             key={provider.id}
             className="provider"
-            href={watch.link || '#'}
+            href={watch.link || undefined}
             target="_blank"
             rel="noopener noreferrer"
           >

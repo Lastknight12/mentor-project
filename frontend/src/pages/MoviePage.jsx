@@ -436,24 +436,25 @@ export function MoviePage() {
                 <button type="button" className="button button-ghost" onClick={shareMovie}>
                   Поділитися
                 </button>
-                {movie.video ? (
+                {movie.video && (
                   <Link
                     className="button button-watch"
                     to={`/movie/${movie.id}/watch`}
                   >
                     <PlayIcon size={17} />
-                    Дивитися фільм
+                    Дивитися на сайті
                     <span className="watch-where">Онлайн</span>
                   </Link>
-                ) : movie.watch?.link ? (
+                )}
+                {movie.watch?.link && (
                   <a
-                    className="button button-watch"
+                    className={`button ${movie.video ? 'button-ghost' : 'button-watch'}`}
                     href={movie.watch.link}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <PlayIcon size={17} />
-                    Дивитися фільм
+                    Дивитися легально
                     <span className="watch-where">
                       {movie.watch.providers
                         .slice(0, 2)
@@ -461,7 +462,8 @@ export function MoviePage() {
                         .join(', ')}
                     </span>
                   </a>
-                ) : (
+                )}
+                {!movie.video && !movie.watch?.link && (
                   <Link
                     className="button button-ghost button-locked"
                     to={`/movie/${movie.id}/watch`}
